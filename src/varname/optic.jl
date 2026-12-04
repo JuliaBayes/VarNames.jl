@@ -33,6 +33,7 @@ concretize(i::Iden, ::Any) = i
 (::Iden)(obj) = obj
 Base.:(==)(::Iden, ::Iden) = true
 Base.isequal(::Iden, ::Iden) = true
+Base.hash(::Iden, h::UInt) = hash("Iden", h)
 Accessors.set(obj::Any, ::Iden, val) = Accessors.set(obj, identity, val)
 
 """
@@ -313,6 +314,9 @@ Base.:(==)(a::Property{sym}, b::Property{sym}) where {sym} = a.child == b.child
 Base.:(==)(a::Property, b::Property) = false
 Base.isequal(a::Property{sym}, b::Property{sym}) where {sym} = isequal(a.child, b.child)
 Base.isequal(a::Property, b::Property) = false
+function Base.hash(a::Property{sym}, h::UInt) where {sym}
+    return hash("Property", hash(sym, hash(a.child, h)))
+end
 getsym(::Property{s}) where {s} = s
 function _pretty_print_optic(io::IO, prop::Property{sym}) where {sym}
     print(io, ".$(sym)")
