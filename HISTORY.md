@@ -1,3 +1,7 @@
+# 0.1.10
+
+Add missing `Bash.hash` methods for `Iden` and `Property`.
+
 # 0.1.9
 
 Add the convenience method `getindex(::VarNamedTuple, ::Symbol)`.

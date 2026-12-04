@@ -41,6 +41,8 @@ using JET: @test_call
         check_doubleeq_and_hash(@vn(x.a[1]), @vn(x.b[1]), false)
         check_doubleeq_and_hash(@vn(x[1, i=2]), @vn(x[1, i=2]), true)
         check_doubleeq_and_hash(@vn(x[i=2, 4]), @vn(x[4, i=2]), true)
+        check_doubleeq_and_hash(@vn(x.a[1]), @vn(x.a[1.0]), true)
+        check_doubleeq_and_hash(@vn(x.a.b[1]), @vn(x.a.b[1.0]), true)
 
         @testset "dynamic indices" begin
             check_doubleeq_and_hash(@vn(x[begin]), @vn(x[begin]), true)
