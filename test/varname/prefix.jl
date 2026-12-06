@@ -29,7 +29,7 @@ using VarNames
             @vn(s.a),
             @vn(t[1].a),
             @vn(u[1].a.b),
-            @vn(v.a[1][2].b.c.d[3])
+            @vn(v.a[1][2].b.c.d[3]),
         )
         for vn1 in vns
             for vn2 in vns
