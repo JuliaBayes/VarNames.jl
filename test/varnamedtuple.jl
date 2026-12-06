@@ -192,7 +192,7 @@ Base.size(st::SizedThing) = st.size
                         @opticof(_[3]),
                         @opticof(_[1:3]),
                         @opticof(_[:]),
-                        @opticof(_[1:2])
+                        @opticof(_[1:2]),
                     ],
                 ),
             )
