@@ -1,3 +1,8 @@
+# 0.2.0
+
+Replace `Draw` with `ModelOutput` and `InferenceOutput`.
+Please see the docs for more information on these structs.
+
 # 0.1.11
 
 Fix hashing of equal partial arrays that use different backing types or index styles.

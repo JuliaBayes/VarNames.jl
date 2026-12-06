@@ -1,4 +1,4 @@
-# API
+# VarNamedTuple API
 
 ```@docs
 VarNamedTuple
@@ -19,10 +19,4 @@ templated_setindex!!
 templated_setindex_no_overwrite!!
 densify!!
 skeleton
-```
-
-```@docs
-Draw
-parameters
-extras
 ```
