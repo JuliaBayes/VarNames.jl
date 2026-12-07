@@ -72,10 +72,19 @@ export VarNamedTuple,
     vnt_pretty_print,
     MustNotOverwriteError
 
-include("draw.jl")
-export Draw
-export parameters
-export extras
+using StatsAPI: StatsAPI, loglikelihood
+include("outputs/model_output.jl")
+include("outputs/inference_output.jl")
+export ModelOutput,
+    InferenceOutput,
+    parameters,
+    tracked_quantities,
+    return_value,
+    logprior,
+    loglikelihood,
+    logjoint,
+    model_output,
+    extras
 
 using BangBang: push!!, empty!!, setindex!!
 export push!!, empty!!, setindex!!
