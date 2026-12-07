@@ -1,3 +1,7 @@
+# 0.1.11
+
+Fix hashing of equal partial arrays that use different backing types or index styles.
+
 # 0.1.10
 
 Add missing `Bash.hash` methods for `Iden` and `Property`.

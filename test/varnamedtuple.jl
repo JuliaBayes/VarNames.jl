@@ -1009,6 +1009,20 @@ Base.size(st::SizedThing) = st.size
         end
     end
 
+    @testset "Hashing partial arrays" begin
+        growable = @vnt begin
+            x[1, 1] := 1
+            x[2, 2] := 2
+        end
+        templated = @vnt begin
+            @template x = zeros(2, 2)
+            x[1, 1] := 1.0
+            x[2, 2] := 2.0
+        end
+        @test isequal(growable, templated)
+        @test hash(growable) == hash(templated)
+    end
+
     @testset "merge" begin
         vnt1 = VarNamedTuple()
         vnt2 = VarNamedTuple()
