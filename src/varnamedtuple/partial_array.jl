@@ -244,9 +244,9 @@ function Base.isequal(pa1::PartialArray, pa2::PartialArray)
 end
 
 function Base.hash(pa::PartialArray, h::UInt)
-    h = hash(typeof(pa.data), h)
+    h = hash(PartialArray, h)
     h = hash(size(pa.data), h)
-    for i in eachindex(pa.mask)
+    for i in CartesianIndices(pa.mask)
         @inbounds if pa.mask[i]
             h = hash(i, h)
             h = hash(pa.data[i], h)
