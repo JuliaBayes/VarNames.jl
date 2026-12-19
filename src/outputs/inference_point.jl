@@ -4,7 +4,8 @@
 A struct that conceptually represents a [`ModelOutput`](@ref) (obtained from evaluating some
 probabilistic model), along with a `NamedTuple` of extra information associated with _how_
 this output was obtained. For example, the latter field may contain e.g. sampler statistics,
-or other metadata associated with the inference process.
+or other metadata associated with the inference process. This often corresponds to a single
+iteration, i.e. a point, in the inference process, hence the name.
 
 As a concrete example: in NUTS sampling, the `ModelOutput` may contain the samples obtained
 by evaluating the model at the chosen point in one iteration of the sampler, while the
