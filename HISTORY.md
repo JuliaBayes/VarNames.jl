@@ -1,5 +1,7 @@
 # 0.2.0
 
+## Breaking changes
+
 Replace `Draw` with `ModelOutput` and `InferencePoint`.
 Please see the docs for more information on these structs.
 
