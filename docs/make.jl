@@ -21,6 +21,7 @@ makedocs(;
             "vnt/manipulation.md",
             "vnt/api.md",
         ],
+        "outputs.md",
     ],
     checkdocs=:exports,
     warnonly=false,
