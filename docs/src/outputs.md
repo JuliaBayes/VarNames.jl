@@ -1,7 +1,7 @@
 # Output types
 
 This package additionally defines two structs, `ModelOutput` and `InferencePoint`.
-Conceptually, `ModelOutput` is the output from evaluating a probabilistic model, and `InferencePoint` is the output from performing inference on a probabilistic model.
+Conceptually, `ModelOutput` is the output from evaluating a probabilistic model, and `InferencePoint` is a single point in the inference process on a probabilistic model.
 
 Because inference (as far as we know...) involves evaluating a model, an `InferencePoint` wraps a `ModelOutput`, but additionally contains information about the inference process itself.
 
