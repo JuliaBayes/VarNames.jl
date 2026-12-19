@@ -1,5 +1,5 @@
 """
-    InferenceOutput{M<:ModelOutput,S<:NamedTuple}
+    InferencePoint{M<:ModelOutput,S<:NamedTuple}
 
 A struct that conceptually represents a [`ModelOutput`](@ref) (obtained from evaluating some
 probabilistic model), along with a `NamedTuple` of extra information associated with _how_
@@ -17,85 +17,85 @@ The accessor functions for `ModelOutput` ([`parameters`](@ref),
 [`loglikelihood`](@ref), and [`logjoint`](@ref)) are forwarded to the wrapped `ModelOutput`.
 The extra information can be obtained with [`extras`](@ref).
 """
-struct InferenceOutput{M<:ModelOutput,S<:NamedTuple}
+struct InferencePoint{M<:ModelOutput,S<:NamedTuple}
     model_output::M
     extras::S
 end
 
 """
-    model_output(output::InferenceOutput)::ModelOutput
+    model_output(output::InferencePoint)::ModelOutput
 
-Get the [`ModelOutput`](@ref) wrapped by an [`InferenceOutput`](@ref).
+Get the [`ModelOutput`](@ref) wrapped by an [`InferencePoint`](@ref).
 """
-model_output(output::InferenceOutput) = output.model_output
-
-"""
-    extras(output::InferenceOutput)::NamedTuple
-
-Get the extra information from an [`InferenceOutput`](@ref).
-"""
-extras(output::InferenceOutput) = output.extras
+model_output(output::InferencePoint) = output.model_output
 
 """
-    parameters(output::InferenceOutput)::VarNamedTuple
+    extras(output::InferencePoint)::NamedTuple
 
-Get the parameters from the [`ModelOutput`](@ref) wrapped by an [`InferenceOutput`](@ref).
+Get the extra information from an [`InferencePoint`](@ref).
 """
-parameters(output::InferenceOutput) = parameters(output.model_output)
+extras(output::InferencePoint) = output.extras
 
 """
-    tracked_quantities(output::InferenceOutput)::VarNamedTuple
+    parameters(output::InferencePoint)::VarNamedTuple
+
+Get the parameters from the [`ModelOutput`](@ref) wrapped by an [`InferencePoint`](@ref).
+"""
+parameters(output::InferencePoint) = parameters(output.model_output)
+
+"""
+    tracked_quantities(output::InferencePoint)::VarNamedTuple
 
 Get the tracked quantities from the [`ModelOutput`](@ref) wrapped by an
-[`InferenceOutput`](@ref).
+[`InferencePoint`](@ref).
 """
-tracked_quantities(output::InferenceOutput) = tracked_quantities(output.model_output)
+tracked_quantities(output::InferencePoint) = tracked_quantities(output.model_output)
 
 """
-    return_value(output::InferenceOutput)
+    return_value(output::InferencePoint)
 
 Get the return value from the [`ModelOutput`](@ref) wrapped by an
-[`InferenceOutput`](@ref).
+[`InferencePoint`](@ref).
 """
-return_value(output::InferenceOutput) = return_value(output.model_output)
+return_value(output::InferencePoint) = return_value(output.model_output)
 
 """
-    logprior(output::InferenceOutput)
+    logprior(output::InferencePoint)
 
-Get the log-prior from the [`ModelOutput`](@ref) wrapped by an [`InferenceOutput`](@ref).
+Get the log-prior from the [`ModelOutput`](@ref) wrapped by an [`InferencePoint`](@ref).
 This is `missing` if it was not calculated.
 """
-logprior(output::InferenceOutput) = logprior(output.model_output)
+logprior(output::InferencePoint) = logprior(output.model_output)
 
 """
-    loglikelihood(output::InferenceOutput)
+    loglikelihood(output::InferencePoint)
 
 Get the log-likelihood from the [`ModelOutput`](@ref) wrapped by an
-[`InferenceOutput`](@ref). This is `missing` if it was not calculated.
+[`InferencePoint`](@ref). This is `missing` if it was not calculated.
 """
-StatsAPI.loglikelihood(output::InferenceOutput) = loglikelihood(output.model_output)
+StatsAPI.loglikelihood(output::InferencePoint) = loglikelihood(output.model_output)
 
 """
-    logjoint(output::InferenceOutput)
+    logjoint(output::InferencePoint)
 
 Get the log-joint (log-prior plus log-likelihood) from the [`ModelOutput`](@ref) wrapped by
-an [`InferenceOutput`](@ref). This is `missing` if either the log-prior or the
+an [`InferencePoint`](@ref). This is `missing` if either the log-prior or the
 log-likelihood is `missing`.
 """
-logjoint(output::InferenceOutput) = logjoint(output.model_output)
+logjoint(output::InferencePoint) = logjoint(output.model_output)
 
-function Base.:(==)(a::InferenceOutput, b::InferenceOutput)
+function Base.:(==)(a::InferencePoint, b::InferencePoint)
     return (a.model_output == b.model_output) & (a.extras == b.extras)
 end
-function Base.isequal(a::InferenceOutput, b::InferenceOutput)
+function Base.isequal(a::InferencePoint, b::InferencePoint)
     return isequal(a.model_output, b.model_output) && isequal(a.extras, b.extras)
 end
-function Base.hash(output::InferenceOutput, h::UInt)
-    return hash((InferenceOutput, output.model_output, output.extras), h)
+function Base.hash(output::InferencePoint, h::UInt)
+    return hash((InferencePoint, output.model_output, output.extras), h)
 end
 
-function Base.show(io::IO, ::MIME"text/plain", output::InferenceOutput)
-    println(io, "InferenceOutput")
+function Base.show(io::IO, ::MIME"text/plain", output::InferencePoint)
+    println(io, "InferencePoint")
     print(io, "├─ ")
     printstyled(io, "model_output"; color=color_at_depth(0))
     println(io, " => ModelOutput")

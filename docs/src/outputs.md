@@ -1,13 +1,13 @@
 # Output types
 
-This package additionally defines two structs, `ModelOutput` and `InferenceOutput`.
-Conceptually, `ModelOutput` is the output from evaluating a probabilistic model, and `InferenceOutput` is the output from performing inference on a probabilistic model.
+This package additionally defines two structs, `ModelOutput` and `InferencePoint`.
+Conceptually, `ModelOutput` is the output from evaluating a probabilistic model, and `InferencePoint` is the output from performing inference on a probabilistic model.
 
-Because inference (as far as we know...) involves evaluating a model, an `InferenceOutput` wraps a `ModelOutput`, but additionally contains information about the inference process itself.
+Because inference (as far as we know...) involves evaluating a model, an `InferencePoint` wraps a `ModelOutput`, but additionally contains information about the inference process itself.
 
 ```@docs
 ModelOutput
-InferenceOutput
+InferencePoint
 ```
 
 These structs don't have any special behaviour defined in VarNames.jl; we leave it to higher-level packages to decide what to do with them.

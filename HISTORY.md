@@ -1,6 +1,6 @@
 # 0.2.0
 
-Replace `Draw` with `ModelOutput` and `InferenceOutput`.
+Replace `Draw` with `ModelOutput` and `InferencePoint`.
 Please see the docs for more information on these structs.
 
 # 0.1.11

@@ -50,9 +50,9 @@ mo = ModelOutput(params, tqs, :retval, -1.0, -2.5)
         end
     end
 
-    @testset "InferenceOutput" begin
+    @testset "InferencePoint" begin
         nt = (a=:hello, step_size=0.1)
-        io = InferenceOutput(mo, nt)
+        io = InferencePoint(mo, nt)
 
         @testset "accessors" begin
             @test model_output(io) == mo
@@ -66,23 +66,23 @@ mo = ModelOutput(params, tqs, :retval, -1.0, -2.5)
         end
 
         @testset "equality" begin
-            @test io == InferenceOutput(mo, nt)
-            @test io != InferenceOutput(mo, (a=:bye, step_size=0.1))
-            @test isequal(io, InferenceOutput(mo, nt))
-            @test hash(io) == hash(InferenceOutput(mo, nt))
+            @test io == InferencePoint(mo, nt)
+            @test io != InferencePoint(mo, (a=:bye, step_size=0.1))
+            @test isequal(io, InferencePoint(mo, nt))
+            @test hash(io) == hash(InferencePoint(mo, nt))
 
             missing_mo = ModelOutput(VarNamedTuple(x=missing), tqs, nothing, 0.0, 0.0)
             @test ismissing(
-                InferenceOutput(missing_mo, nt) == InferenceOutput(missing_mo, nt),
+                InferencePoint(missing_mo, nt) == InferencePoint(missing_mo, nt),
             )
             @test (
-                InferenceOutput(missing_mo, (a=1,)) == InferenceOutput(missing_mo, (a=2,))
+                InferencePoint(missing_mo, (a=1,)) == InferencePoint(missing_mo, (a=2,))
             ) === false
         end
 
         @testset "printing" begin
             @test repr(MIME"text/plain"(), io) isa String
-            @test repr(MIME"text/plain"(), InferenceOutput(mo, (;))) isa String
+            @test repr(MIME"text/plain"(), InferencePoint(mo, (;))) isa String
         end
     end
 end

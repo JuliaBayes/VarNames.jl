@@ -74,9 +74,9 @@ export VarNamedTuple,
 
 using StatsAPI: StatsAPI, loglikelihood
 include("outputs/model_output.jl")
-include("outputs/inference_output.jl")
+include("outputs/inference_point.jl")
 export ModelOutput,
-    InferenceOutput,
+    InferencePoint,
     parameters,
     tracked_quantities,
     return_value,
